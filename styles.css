@@ -1,0 +1,724 @@
+/* =========================================================================
+   STYLES.CSS · HOSPEDAJE HATUN D KAMSES (SAN RAMÓN, JUNÍN)
+   Estética: Selva Noble · Verde Bosque Profundo + Oro Envejecido + Salvia Marfil
+   ========================================================================= */
+
+:root {
+    --hdk-ivory: #EEF3EE;
+    --hdk-sand: #E4ECE5;
+    --hdk-card: #FFFFFF;
+    --hdk-jungle-deep: #0F251B;
+    --hdk-jungle: #1A3A2B;
+    --hdk-jungle-soft: #2B5943;
+    --hdk-gold: #D4AF37;
+    --hdk-gold-soft: #E5C766;
+    --hdk-gold-bronze: #9E7D4F;
+    --hdk-gold-light: #F3EAD6;
+    --hdk-ink: #13261D;
+    --hdk-muted: #526158;
+    --hdk-line: #D5E0D7;
+    --hdk-shadow-sm: 0 6px 18px -6px rgba(15, 37, 27, 0.10);
+    --hdk-shadow-lg: 0 24px 48px -18px rgba(15, 37, 27, 0.22);
+    --hdk-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================================================
+   BASE Y ATMÓSFERA EDITORIAL
+   ========================================================================= */
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    background-color: var(--hdk-ivory);
+    color: var(--hdk-ink);
+    overflow-x: hidden;
+    background-image:
+        radial-gradient(circle at 10% 14%, rgba(26, 58, 43, 0.065) 0%, transparent 44%),
+        radial-gradient(circle at 88% 80%, rgba(212, 175, 55, 0.075) 0%, transparent 40%),
+        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.45) 0%, transparent 60%);
+    transition: background-color 0.35s var(--hdk-ease), color 0.35s var(--hdk-ease);
+}
+
+::selection {
+    background-color: var(--hdk-jungle);
+    color: var(--hdk-gold);
+}
+
+/* Secciones alternas salvia noble con textura diagonal muy sutil */
+.sand-stripes {
+    background-color: var(--hdk-sand);
+    background-image:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 100%),
+        repeating-linear-gradient(
+            -45deg,
+            rgba(15, 37, 27, 0.024) 0px,
+            rgba(15, 37, 27, 0.024) 1px,
+            transparent 1px,
+            transparent 18px
+        );
+}
+
+/* Velo cinematográfico del Hero */
+.hero-backdrop-gradient {
+    background: linear-gradient(
+        104deg,
+        rgba(238, 243, 238, 0.96) 0%,
+        rgba(229, 238, 230, 0.89) 46%,
+        rgba(20, 48, 35, 0.44) 76%,
+        rgba(12, 31, 22, 0.72) 100%
+    );
+}
+
+/* Navbar con efecto cristal noble */
+header {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: background-color 0.3s var(--hdk-ease), border-color 0.3s var(--hdk-ease), box-shadow 0.3s var(--hdk-ease);
+}
+
+/* =========================================================================
+   MODO OSCURO · SELVA NOCTURNA (VERDE OBSIDIANA + ORO ANTIGUO)
+   ========================================================================= */
+html.dark body,
+body.dark,
+html[data-theme="dark"] body {
+    background-color: #09150F !important;
+    color: #E6EFE9 !important;
+    background-image:
+        radial-gradient(circle at 12% 16%, rgba(43, 89, 67, 0.16) 0%, transparent 46%),
+        radial-gradient(circle at 86% 82%, rgba(212, 175, 55, 0.07) 0%, transparent 42%);
+}
+
+html.dark header,
+html[data-theme="dark"] header {
+    background-color: rgba(11, 25, 18, 0.86) !important;
+    border-color: rgba(212, 175, 55, 0.18) !important;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.32);
+}
+
+html.dark .bg-white,
+html[data-theme="dark"] .bg-white {
+    background-color: #102219 !important;
+    border-color: rgba(212, 175, 55, 0.18) !important;
+}
+
+html.dark .sand-stripes,
+html.dark .bg-surface,
+html.dark .bg-sandBg,
+html.dark .bg-sandCard,
+html[data-theme="dark"] .sand-stripes,
+html[data-theme="dark"] .bg-surface {
+    background-color: #0C1B14 !important;
+    border-color: rgba(212, 175, 55, 0.15) !important;
+}
+
+html.dark .text-ink,
+html[data-theme="dark"] .text-ink {
+    color: #EEF5F0 !important;
+}
+
+html.dark .text-muted,
+html[data-theme="dark"] .text-muted {
+    color: #9FB3A6 !important;
+}
+
+html.dark .border-line,
+html[data-theme="dark"] .border-line {
+    border-color: rgba(212, 175, 55, 0.18) !important;
+}
+
+html.dark .hero-backdrop-gradient,
+html[data-theme="dark"] .hero-backdrop-gradient {
+    background: linear-gradient(
+        104deg,
+        rgba(9, 21, 15, 0.94) 0%,
+        rgba(12, 29, 21, 0.86) 48%,
+        rgba(15, 37, 27, 0.45) 78%,
+        rgba(9, 21, 15, 0.78) 100%
+    );
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea,
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+    background-color: #0B1912 !important;
+    color: #EDF5EF !important;
+    border-color: rgba(212, 175, 55, 0.24) !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+    color: #7D9386 !important;
+}
+
+html.dark .nav-spy-link.active-section {
+    color: var(--hdk-gold-soft);
+}
+
+/* =========================================================================
+   TIPOGRAFÍA Y SELLOS DE NOBLEZA
+   ========================================================================= */
+.editorial-underline {
+    position: relative;
+    display: inline-block;
+    color: var(--hdk-gold-bronze);
+    font-style: italic;
+    padding-bottom: 6px;
+}
+
+.editorial-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 3px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, var(--hdk-jungle) 0%, var(--hdk-gold-bronze) 42%, var(--hdk-gold) 100%);
+    opacity: 0.9;
+}
+
+.badge-noble {
+    background: linear-gradient(135deg, rgba(15, 37, 27, 0.96) 0%, rgba(26, 58, 43, 0.96) 100%);
+    color: var(--hdk-gold);
+    border: 1px solid rgba(212, 175, 55, 0.38);
+    box-shadow: 0 8px 22px rgba(15, 37, 27, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* =========================================================================
+   ANIMACIONES CINEMATOGRÁFICAS PREMIUM
+   ========================================================================= */
+@keyframes kenBurns {
+    0% { transform: scale(1.02) translate3d(0, 0, 0); }
+    50% { transform: scale(1.09) translate3d(-1.2%, -0.6%, 0); }
+    100% { transform: scale(1.02) translate3d(0, 0, 0); }
+}
+
+.animate-ken-burns {
+    animation: kenBurns 24s ease-in-out infinite;
+    will-change: transform;
+}
+
+@keyframes softPulseGlow {
+    0%, 100% { box-shadow: 0 10px 26px rgba(15, 37, 27, 0.28); }
+    50% { box-shadow: 0 14px 36px rgba(212, 175, 55, 0.42); }
+}
+
+.float-noble {
+    animation: softPulseGlow 3.8s ease-in-out infinite;
+}
+
+@keyframes hdkFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+.hdk-float-badge {
+    animation: hdkFloat 5.2s ease-in-out infinite;
+    backdrop-filter: blur(10px);
+}
+
+.hdk-float-badge:hover {
+    animation-play-state: paused;
+}
+
+/* Reveal al hacer scroll */
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+        opacity 0.85s var(--hdk-ease),
+        transform 0.85s var(--hdk-ease);
+    will-change: opacity, transform;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Entrada escalonada para tarjetas dinámicas */
+@keyframes hdkCardRise {
+    from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.hdk-card-enter {
+    opacity: 0;
+    animation: hdkCardRise 0.65s var(--hdk-ease) forwards;
+    will-change: transform, opacity;
+}
+
+/* Tarjetas de habitaciones y áreas con profundidad 3D + halo dorado */
+.hdk-tilt-card,
+#services-grid article {
+    transform-style: preserve-3d;
+    transition:
+        transform 0.32s var(--hdk-ease),
+        box-shadow 0.38s var(--hdk-ease),
+        border-color 0.3s ease;
+}
+
+#services-grid article:hover,
+#doctors-grid > div:hover,
+#turismo-selva article:hover {
+    border-color: var(--hdk-gold-bronze);
+    box-shadow: var(--hdk-shadow-lg), 0 0 0 1px rgba(212, 175, 55, 0.25);
+}
+
+/* Transición fluida para la foto de los 5 pasos */
+#fv-showcase-img {
+    transition: opacity 0.28s ease, transform 0.55s var(--hdk-ease);
+}
+
+/* ScrollSpy Navbar */
+.nav-spy-link {
+    position: relative;
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+    white-space: nowrap;
+    transition: color 0.25s ease;
+}
+
+.nav-spy-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, var(--hdk-jungle), var(--hdk-gold));
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.3s var(--hdk-ease);
+}
+
+.nav-spy-link.active-section {
+    color: var(--hdk-jungle);
+    font-weight: 700;
+}
+
+.nav-spy-link.active-section::after {
+    transform: scaleX(1);
+}
+
+/* Barra superior de progreso de lectura */
+#scroll-progress-bar {
+    background: linear-gradient(90deg, var(--hdk-jungle) 0%, var(--hdk-gold-bronze) 48%, var(--hdk-gold) 100%);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.45);
+    transition: width 0.12s linear;
+}
+
+/* Brillo dorado y onda ripple en botones principales */
+.btn-shine {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.22s var(--hdk-ease), box-shadow 0.28s var(--hdk-ease);
+}
+
+.btn-shine:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px -10px rgba(15, 37, 27, 0.38), 0 0 0 1px rgba(212, 175, 55, 0.28);
+}
+
+.btn-shine:active {
+    transform: translateY(0) scale(0.985);
+}
+
+.btn-shine::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -75%;
+    width: 50%;
+    height: 200%;
+    background: linear-gradient(
+        115deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(212, 175, 55, 0.36) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: skewX(-18deg);
+    transition: left 0.68s var(--hdk-ease);
+    pointer-events: none;
+}
+
+.btn-shine:hover::after {
+    left: 135%;
+}
+
+@keyframes hdkRipple {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+.hdk-ripple {
+    position: absolute;
+    border-radius: 9999px;
+    background: rgba(212, 175, 55, 0.38);
+    transform: scale(0);
+    animation: hdkRipple 0.62s linear;
+    pointer-events: none;
+}
+
+/* =========================================================================
+   COMPARADOR INTERACTIVO ANTES / DESPUÉS
+   ========================================================================= */
+.ba-container {
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+    touch-action: pan-y;
+    cursor: ew-resize;
+    border-radius: 1.5rem;
+    border: 1px solid rgba(212, 175, 55, 0.22);
+    box-shadow: var(--hdk-shadow-lg);
+}
+
+.ba-after-wrapper {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.ba-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2.5px;
+    background: linear-gradient(180deg, rgba(212, 175, 55, 0.92), #FFFFFF, rgba(212, 175, 55, 0.92));
+    box-shadow: 0 0 18px rgba(0, 0, 0, 0.45);
+    z-index: 20;
+    pointer-events: none;
+}
+
+.ba-handle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 46px;
+    height: 46px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, var(--hdk-jungle-deep), var(--hdk-jungle));
+    color: var(--hdk-gold);
+    border: 2px solid var(--hdk-gold);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 13px;
+}
+
+/* =========================================================================
+   MODALES, FAQ, SCROLLBAR Y MAPA
+   ========================================================================= */
+#service-detail-modal:not(.hidden) > div,
+#df-payment-modal:not(.hidden) > div,
+#legal-doc-modal:not(.hidden) > div,
+#reclamaciones-modal:not(.hidden) > div,
+#ai-chat-box:not(.hidden) {
+    animation: modalFadeUp 0.32s var(--hdk-ease) forwards;
+}
+
+@keyframes modalFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.975);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.faq-card {
+    transition: border-color 0.25s ease, box-shadow 0.28s ease, background-color 0.25s ease;
+}
+
+.faq-card:hover {
+    border-color: var(--hdk-gold-bronze);
+    box-shadow: var(--hdk-shadow-sm);
+}
+
+.thin-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.thin-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb {
+    background: #B9C7BC;
+    border-radius: 9999px;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--hdk-gold-bronze);
+}
+
+#ubicacion iframe {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 100% !important;
+    min-height: 100% !important;
+    border: 0 !important;
+    display: block !important;
+    filter: contrast(1.04) saturate(1.08);
+}
+
+/* =========================================================================
+   CONTROLES DE NAVBAR · IDIOMA SEGMENTADO ES/EN + TEMA SVG
+   ========================================================================= */
+.hdk-lang-switch {
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 3px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--hdk-line);
+    box-shadow: 0 2px 10px rgba(15, 37, 27, 0.06);
+    backdrop-filter: blur(8px);
+}
+
+.hdk-lang-thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: calc(50% - 3px);
+    height: calc(100% - 6px);
+    border-radius: 9999px;
+    background: linear-gradient(135deg, var(--hdk-jungle-deep) 0%, var(--hdk-jungle) 100%);
+    box-shadow: 0 3px 10px rgba(15, 37, 27, 0.25);
+    transition: transform 0.28s var(--hdk-ease);
+    pointer-events: none;
+}
+
+.hdk-lang-switch[data-active="en"] .hdk-lang-thumb {
+    transform: translateX(100%);
+}
+
+.hdk-lang-opt {
+    position: relative;
+    z-index: 1;
+    min-width: 38px;
+    height: 30px;
+    padding: 0 10px;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--hdk-muted);
+    cursor: pointer;
+    transition: color 0.22s ease;
+}
+
+.hdk-lang-opt.is-active {
+    color: var(--hdk-gold);
+}
+
+.hdk-theme-btn {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--hdk-line);
+    color: var(--hdk-jungle);
+    box-shadow: 0 2px 10px rgba(15, 37, 27, 0.06);
+    cursor: pointer;
+    transition:
+        border-color 0.25s ease,
+        background-color 0.25s ease,
+        color 0.25s ease,
+        transform 0.2s ease,
+        box-shadow 0.25s ease;
+}
+
+.hdk-theme-btn:hover {
+    border-color: var(--hdk-gold-bronze);
+    color: var(--hdk-gold-bronze);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(15, 37, 27, 0.12);
+}
+
+.hdk-theme-btn svg {
+    position: absolute;
+    width: 17px;
+    height: 17px;
+    transition: transform 0.35s var(--hdk-ease), opacity 0.25s ease;
+}
+
+.hdk-icon-moon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+.hdk-icon-sun {
+    opacity: 0;
+    transform: rotate(-45deg) scale(0.6);
+}
+
+html.dark .hdk-lang-switch,
+body.dark .hdk-lang-switch,
+html[data-theme="dark"] .hdk-lang-switch {
+    background: rgba(16, 34, 25, 0.92);
+    border-color: rgba(212, 175, 55, 0.24);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+html.dark .hdk-lang-thumb,
+body.dark .hdk-lang-thumb,
+html[data-theme="dark"] .hdk-lang-thumb {
+    background: linear-gradient(135deg, #2A4C3C 0%, #193226 100%);
+    border: 1px solid rgba(212, 175, 55, 0.38);
+}
+
+html.dark .hdk-lang-opt,
+body.dark .hdk-lang-opt,
+html[data-theme="dark"] .hdk-lang-opt {
+    color: #9FB3A6;
+}
+
+html.dark .hdk-lang-opt.is-active,
+body.dark .hdk-lang-opt.is-active,
+html[data-theme="dark"] .hdk-lang-opt.is-active {
+    color: var(--hdk-gold-soft);
+}
+
+html.dark .hdk-theme-btn,
+body.dark .hdk-theme-btn,
+html[data-theme="dark"] .hdk-theme-btn {
+    background: rgba(16, 34, 25, 0.92);
+    border-color: rgba(212, 175, 55, 0.26);
+    color: var(--hdk-gold-soft);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+html.dark .hdk-theme-btn:hover,
+body.dark .hdk-theme-btn:hover,
+html[data-theme="dark"] .hdk-theme-btn:hover {
+    border-color: var(--hdk-gold-soft);
+    background: rgba(26, 52, 40, 0.96);
+}
+
+html.dark .hdk-icon-moon,
+body.dark .hdk-icon-moon,
+html[data-theme="dark"] .hdk-icon-moon {
+    opacity: 0;
+    transform: rotate(45deg) scale(0.6);
+}
+
+html.dark .hdk-icon-sun,
+body.dark .hdk-icon-sun,
+html[data-theme="dark"] .hdk-icon-sun {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+/* =========================================================================
+   ACCESIBILIDAD
+   ========================================================================= */
+@media (prefers-reduced-motion: reduce) {
+    .animate-ken-burns,
+    .float-noble,
+    .hdk-float-badge,
+    .hdk-card-enter {
+        animation: none !important;
+    }
+    .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
+/* =========================================================================
+   BARRA DE ATRIBUTOS · APARICIÓN PROGRESIVA (STAGGER)
+   ========================================================================= */
+.hdk-trust-item {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                color 0.25s ease;
+    will-change: opacity, transform;
+}
+
+.hdk-trust-strip.is-visible .hdk-trust-item {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hdk-trust-strip.is-visible .hdk-trust-item:nth-child(1) { transition-delay: 0.06s; }
+.hdk-trust-strip.is-visible .hdk-trust-item:nth-child(2) { transition-delay: 0.18s; }
+.hdk-trust-strip.is-visible .hdk-trust-item:nth-child(3) { transition-delay: 0.30s; }
+.hdk-trust-strip.is-visible .hdk-trust-item:nth-child(4) { transition-delay: 0.42s; }
+.hdk-trust-strip.is-visible .hdk-trust-item:nth-child(5) { transition-delay: 0.54s; }
+
+.hdk-trust-item:hover {
+    color: var(--hdk-jungle);
+    transform: translateY(-2px);
+}
+
+html.dark .hdk-trust-item:hover {
+    color: var(--hdk-gold-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hdk-trust-item {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
+/* =========================================================================
+   SECCIÓN RESEÑAS · MARCO ELFSIGHT Y SELLO 5.0
+   ========================================================================= */
+.hdk-review-pill {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hdk-review-pill:hover {
+    transform: translateY(-2px);
+    border-color: var(--hdk-gold-bronze);
+    box-shadow: 0 12px 28px -12px rgba(15, 37, 27, 0.2);
+}
+
+.hdk-elfsight-frame {
+    position: relative;
+    overflow: hidden;
+    animation: hdkCardRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html.dark .hdk-elfsight-frame {
+    background-color: rgba(16, 34, 25, 0.96) !important;
+    border-color: rgba(212, 175, 55, 0.22) !important;
+}

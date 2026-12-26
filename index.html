@@ -2105,7 +2105,7 @@ html.dark input[type="checkbox"] {
         </button>
     </div>
 
-    <!-- Conexión Supabase + Tus archivos -->
+    <!-- Conexión Supabase + Tus archivos (UNA SOLA VEZ) -->
     <script>
         window.DF_SUPABASE_URL = window.DF_SUPABASE_URL || 'https://ykzpygwqiffivqywtepi.supabase.co';
         window.DF_SUPABASE_ANON_KEY = window.DF_SUPABASE_ANON_KEY || 'sb_publishable_Ok9aFtT8EN4jiRPW9Hl95A_xGH7Uaqj';
@@ -2399,13 +2399,12 @@ html.dark input[type="checkbox"] {
         })();
     </script>
 
-    <!-- Conexión del Chat IA -->
+    <!-- Conexión blindada del Chat IA -->
     <script>
         (function () {
             const oldForm = document.getElementById('ai-form');
             const messagesBox = document.getElementById('ai-messages');
-            const askFn = window.askHospedajeAI || window.askBarberAI || window.askDentalAI;
-            if (!oldForm || !messagesBox || typeof askFn !== 'function') return;
+            if (!oldForm || !messagesBox) return;
 
             const cleanForm = oldForm.cloneNode(true);
             oldForm.parentNode.replaceChild(cleanForm, oldForm);
@@ -2432,6 +2431,7 @@ html.dark input[type="checkbox"] {
                 e.preventDefault();
                 const text = (input.value || '').trim();
                 if (!text) return;
+
                 input.value = '';
                 input.disabled = true;
                 submitBtn.disabled = true;
@@ -2439,14 +2439,23 @@ html.dark input[type="checkbox"] {
                 appendBubble(escapeHtml(text), true);
                 const typingBubble = appendBubble('<span class="text-muted italic">Escribiendo...</span>', false);
 
-                const lang = localStorage.getItem('hdk_lang') || 'es';
-                const reply = await askFn(text, lang);
-                typingBubble.innerHTML = escapeHtml(reply || 'Disculpa, no pude responder en este momento.');
-
-                input.disabled = false;
-                submitBtn.disabled = false;
-                input.focus();
-                messagesBox.scrollTop = messagesBox.scrollHeight;
+                try {
+                    const askFn = window.askHospedajeAI || window.askBarberAI || window.askDentalAI;
+                    if (typeof askFn !== 'function') {
+                        throw new Error('No se encontró la función askHospedajeAI en Hospedaje-ai.js');
+                    }
+                    const lang = localStorage.getItem('hdk_lang') || 'es';
+                    const reply = await askFn(text, lang);
+                    typingBubble.innerHTML = escapeHtml(reply || 'Disculpa, no pude responder en este momento.');
+                } catch (err) {
+                    console.error('Error en Hatun D Kamses AI:', err);
+                    typingBubble.innerHTML = 'Ocurrió un error al conectar con el asistente IA. Revisa la consola o escríbenos al WhatsApp <strong>998 401 685</strong>.';
+                } finally {
+                    input.disabled = false;
+                    submitBtn.disabled = false;
+                    input.focus();
+                    messagesBox.scrollTop = messagesBox.scrollHeight;
+                }
             });
         })();
     </script>
@@ -2492,9 +2501,5 @@ html.dark input[type="checkbox"] {
             window.open(`https://wa.me/51998401685?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
         }
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="app.js"></script>
-<script src="Hospedaje-ai.js"></script>
-</body>
 </body>
 </html>

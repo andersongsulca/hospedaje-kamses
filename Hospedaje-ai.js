@@ -33,15 +33,13 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
 
-    const formatReplyHtml = (text) => {
-        const safe = escapeHtml(text);
-        return safe
-            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-            .replace(/\n/g, '<br>');
-    };
+    const formatReplyHtml = (text) => escapeHtml(text)
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\n/g, '<br>');
 
     function getMessagesContainer() {
         return (
+            document.getElementById('ai-messages') ||
             document.getElementById('ai-chat-messages') ||
             document.getElementById('hdk-chat-messages') ||
             document.querySelector('#ai-chat-box [data-chat-messages]')
@@ -50,6 +48,7 @@
 
     function getInputElement() {
         return (
+            document.getElementById('ai-input') ||
             document.getElementById('ai-chat-input') ||
             document.getElementById('hdk-chat-input') ||
             document.querySelector('#ai-chat-box input[type="text"], #ai-chat-box textarea')
@@ -67,7 +66,7 @@
         const bubble = document.createElement('div');
         bubble.className = isUser
             ? 'max-w-[85%] rounded-2xl rounded-br-sm px-3.5 py-2.5 text-xs sm:text-[13px] bg-obsidian text-white shadow-sm'
-            : 'max-w-[88%] rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-xs sm:text-[13px] bg-surface border border-line text-ink leading-relaxed';
+            : 'max-w-[88%] rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-xs sm:text-[13px] bg-white border border-line text-ink leading-relaxed';
 
         bubble.innerHTML = isUser ? escapeHtml(text) : formatReplyHtml(text);
         wrap.appendChild(bubble);
@@ -85,7 +84,7 @@
             el.id = 'hdk-ai-typing';
             el.className = 'flex justify-start';
             const lang = getCurrentLang();
-            el.innerHTML = `<div class="rounded-2xl px-3.5 py-2 text-xs bg-surface border border-line text-muted italic">${
+            el.innerHTML = `<div class="rounded-2xl px-3.5 py-2 text-xs bg-white border border-line text-muted italic">${
                 lang === 'en' ? 'Hatun D Kamses AI is typing...' : 'Hatun D Kamses AI está escribiendo...'
             }</div>`;
             box.appendChild(el);
@@ -126,12 +125,24 @@
                 if (!error && data && typeof data.reply === 'string' && data.reply.trim()) {
                     return data.reply.trim();
                 }
+                if (error) console.warn('Supabase function error:', error);
             } catch (err) {
                 console.warn('Hospedaje-ai.js: respaldo local activado.', err);
             }
         }
         return fallbackLocalReply(lastUserText, lang);
     }
+
+    // Función pública compatible con cualquier script en index.html
+    window.askHospedajeAI = async function (userText, lang) {
+        const currentLang = lang || getCurrentLang();
+        const text = String(userText || '').trim();
+        if (!text) return '';
+        chatHistory.push({ role: 'user', text });
+        const reply = await requestAIReply(currentLang);
+        chatHistory.push({ role: 'assistant', text: reply });
+        return reply;
+    };
 
     async function sendChatMessage(customText) {
         if (isSending) return;
@@ -163,7 +174,6 @@
         if (!box) return;
         const lang = getCurrentLang();
 
-        // Solo actualiza el saludo inicial si aún no hay conversación
         if (chatHistory.length === 0) {
             box.innerHTML = '';
             const greeting = lang === 'en'
@@ -173,9 +183,11 @@
         }
     }
 
-    // Bind automático de formulario y sugerencias dentro de #ai-chat-box
     function bindChatUI() {
-        const form = document.getElementById('ai-chat-form') || document.querySelector('#ai-chat-box form');
+        const form =
+            document.getElementById('ai-form') ||
+            document.getElementById('ai-chat-form') ||
+            document.querySelector('#ai-chat-box form');
         const sendBtn = document.getElementById('ai-chat-send');
         const input = getInputElement();
 
@@ -217,7 +229,6 @@
         updateChatGreetingForLang();
     }
 
-    // Hook al cambiar de idioma en index.html
     const prevLangHook = window.onHdkLangChange;
     window.onHdkLangChange = function () {
         if (typeof prevLangHook === 'function') prevLangHook();
